@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>外来種問題に関するプレゼンテーション</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            overflow: hidden; /* スクロールバーを非表示 */
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* 上寄せに変更 */
+            align-items: center;
+            padding: 2rem; /* パディングを調整 */
+            overflow-y: auto; /* コンテンツが多い場合にスクロールを許可 */
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .slide-content {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+            padding-top: 2rem; /* 上部の余白を追加 */
+        }
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 1rem;
+            color: #6b7280;
+        }
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.3);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .nav-button:hover {
+            background-color: rgba(0,0,0,0.5);
+        }
+        #prevBtn {
+            left: 20px;
+        }
+        #nextBtn {
+            right: 20px;
+        }
+        .image-placeholder-text {
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #6b7280;
+            font-size: 1.125rem;
+            background-color: #e5e7eb;
+            border-radius: 0.375rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- スライドコンテナ -->
+    <div id="presentation-container">
+
+        <!-- スライド 1: タイトル -->
+        <div id="slide1" class="slide active bg-slate-800 text-white" style="justify-content: center; padding: 4rem;">
+            <div class="slide-content" style="padding-top: 0;">
+                <h1 class="text-5xl md:text-6xl font-bold mb-4">拡大する外来種問題と<br>広域連携の必要性</h1>
+                <p class="text-2xl text-slate-300 mt-6">南佐久郡の事例から考える</p>
+            </div>
+            <!-- ↓↓↓ ここに監修者名を追加しました ↓↓↓ -->
+            <div class="absolute bottom-10 text-xl text-slate-300">
+                監修　中島義健
+            </div>
+        </div>
+
+        <!-- スライド 2: 現状の課題 -->
+        <div id="slide2" class="slide bg-white">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-8">現状の課題</h2>
+                <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-6 rounded-lg shadow-md">
+                    <p class="text-2xl md:text-3xl">外来種の旺盛な繁殖力に、<br>行政の対策が追いついていません。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- スライド 3: 南佐久郡の状況 -->
+        <div id="slide3" class="slide bg-white">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-8">南佐久郡の深刻な状況</h2>
+                <div class="grid md:grid-cols-2 gap-8 text-left">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold mb-2 text-yellow-600">オオキンケイギク</h3>
+                        <img src="https://i.imgur.com/OwYQYx3.jpeg" 
+                             alt="オオキンケイギクの画像" 
+                             class="rounded-md my-4 w-full h-[250px] object-cover bg-gray-200"
+                             onerror="this.onerror=null; this.outerHTML = `<div class='image-placeholder-text'>画像の読み込みに失敗しました</div>`;">
+                        <p class="text-lg">特定外来生物。河川敷や道路沿いに群生し、在来種を駆逐。</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-bold mb-2 text-green-600">ビロードモウズイカ</h3>
+                        <img src="https://i.imgur.com/TZWSiax.jpeg" 
+                             alt="ビロードモウズイカの画像" 
+                             class="rounded-md my-4 w-full h-[250px] object-cover bg-gray-200"
+                             onerror="this.onerror=null; this.outerHTML = `<div class='image-placeholder-text'>画像の読み込みに失敗しました</div>`;">
+                        <p class="text-lg">高さ2mにも達する。牧草地や荒地に侵入し、急速に拡大。</p>
+                    </div>
+                </div>
+                <p class="mt-8 text-2xl bg-red-100 text-red-700 p-4 rounded-lg font-semibold">もはや、個人レベルで対応できる範囲を超えています。</p>
+            </div>
+        </div>
+
+        <!-- スライド 4: 問題の核心 -->
+        <div id="slide4" class="slide bg-white">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-12">問題の核心：境界線のミスマッチ</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="text-center border-r pr-8">
+                        <h3 class="text-2xl font-bold mb-4">現在の対策</h3>
+                        <p class="text-xl mb-4">行政ごと（市町村単位）で<br>バラバラに実施</p>
+                        <!-- SVG for administrative map -->
+                        <svg class="w-48 h-48 mx-auto" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 50 H50 V0 H100 V50 H50 V100 H0 Z" stroke="#4B5563" stroke-width="2"/>
+                            <text x="25" y="28" font-size="12" text-anchor="middle" fill="#4B5563">A市</text>
+                            <text x="75" y="28" font-size="12" text-anchor="middle" fill="#4B5563">B町</text>
+                            <text x="25" y="78" font-size="12" text-anchor="middle" fill="#4B5563">C村</text>
+                            <text x="75" y="78" font-size="12" text-anchor="middle" fill="#4B5563">D市</text>
+                        </svg>
+                    </div>
+                    <div class="text-center">
+                         <h3 class="text-2xl font-bold mb-4 text-red-600">外来種の繁殖</h3>
+                         <p class="text-xl mb-4">河川・道路・山野に沿って拡大<br><strong class="text-red-600">境界は存在しない</strong></p>
+                         <!-- SVG for invasive species spread -->
+                         <svg class="w-48 h-48 mx-auto" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 50 H50 V0 H100 V50 H50 V100 H0 Z" stroke="#D1D5DB" stroke-width="1"/>
+                            <path d="M2,2 C20,40 40,10 50,50 C60,90 80,60 98,98" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M98,2 C70,30 80,70 50,50 C20,30 30,80 2,98" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+                         </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- スライド 5: 緊急性 -->
+        <div id="slide5" class="slide bg-white">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-8">対策の緊急性</h2>
+                <div class="flex items-center justify-center p-6 bg-red-700 text-white rounded-lg shadow-lg">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mr-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <p class="text-2xl md:text-3xl text-left">
+                        外来種の繁殖はめざましく、<br>
+                        <strong class="font-bold">数年で自然環境・生態系は<br>大きく変わってしまいます。</strong>
+                    </p>
+                </div>
+                <p class="mt-10 text-3xl text-gray-800 font-bold">わが美しい山河を外来種の花畑にしたくない。</p>
+            </div>
+        </div>
+        
+        <!-- スライド 6: 提案 -->
+        <div id="slide6" class="slide bg-green-700 text-white">
+            <div class="slide-content">
+                <h2 class="text-4xl md:text-5xl font-bold mb-12">今、求められる対策</h2>
+                <div class="text-3xl md:text-4xl border-4 border-white rounded-lg p-8">
+                    <p>行政の枠を越えた、<br><strong class="text-yellow-300">広域的な対策</strong>が急務です。</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ナビゲーションボタン -->
+    <button id="prevBtn" class="nav-button">&lt;</button>
+    <button id="nextBtn" class="nav-button">&gt;</button>
+    
+    <!-- フッター（ページ番号） -->
+    <div id="slide-counter" class="footer">1 / 6</div>
+
+    <script>
+        // スライドショーのロジック
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slide-counter');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach((slide) => {
+                slide.classList.remove('active');
+            });
+            slides[index].classList.add('active');
+            slideCounter.textContent = `${index + 1} / ${totalSlides}`;
+            prevBtn.style.display = index === 0 ? 'none' : 'flex';
+            nextBtn.style.display = index === totalSlides - 1 ? 'none' : 'flex';
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+        
+        // キーボード操作（上下左右矢印キー）
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                prevSlide();
+            }
+        });
+
+        // 初期表示
+        showSlide(currentSlide);
+    </script>
+
+</body>
+</html>
